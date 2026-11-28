@@ -19,4 +19,11 @@
 - Dataset becomes public without gating.
 - Undocumented records are released.
 
+## Data verification note (public summary, Nov 28, 2026)
+- **Released:** v0.1 only, 49 records on Hugging Face (gated, manual approval). Labels are `phishing` or `ransomware`. The records are synthetic and fictional, not real incidents. License: CC BY-NC 4.0.
+- **Not released:** v0.2 (source-grounded descriptions) and the Q&A set are in progress and are not on Hugging Face or in this repo. Their counts are on the early-access page, labelled as unreviewed.
+- **Schema bounds:** each v0.2 record carries an id, a text, one label, a reference to one public source passage, a quoted span from that passage, and any MITRE ATT&CK ids. Anything outside the fixed schema is rejected.
+- **Curation bounds:** every record must pass an automated truth test before it is kept; failing records are rejected, never edited. Passing the automated test is not human review. Human-reviewed counts are stated separately in the dataset card.
+- **Where the full criteria are:** the exact rules and thresholds are in the private system and are intentionally not published here.
+
 This verifies the public boundary. Full quality-gate verification stays in the private system.
