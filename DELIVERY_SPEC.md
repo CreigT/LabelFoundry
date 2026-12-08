@@ -1,19 +1,59 @@
-# LabelFoundry Early Access ($5): Delivery Spec
+# LabelFoundry Delivery Spec: Free Sample and Paid Bundles
 
 Sponsored by CREIGNIFICENT LLC · Spec written Dec 7, 2026 · Early-access page: https://labelfoundry-early-access.vercel.app
 
-This page tells you exactly what you get for the $5 one-time early-access payment. The counts below were counted from the actual data files in our private repositories at the pinned commits shown. Where the early-access page shows a different number, the count in this spec is the real one.
+This page tells you exactly what LabelFoundry offers: a **free 10-row sample** you can download now, and **paid bundles at $5 per 1,000 rows** that are **coming soon** and not on sale yet. The counts below were counted from the actual data files in our private repositories at the pinned commits shown. Where the early-access page used to show a different number (117 SOC rows, 299 Engine rows), the count in this spec is the real one.
 
-## 1. What the $5 buys
+## 1. What is offered
 
-A one-time snapshot of two private datasets, sent as two files in JSONL format (UTF-8 text, one JSON record per line).
+There are two tiers.
 
-| File you receive | What it is | Rows | Labels |
+| Tier | Price | Status | What you get |
+|---|---|---|---|
+| **Free sample** | $0 | **Available now** | 10 SOC v0.2 rows (5 phishing, 5 ransomware) in one JSONL file, `labelfoundry_free_sample_10.jsonl`, instant download, no payment and no email |
+| **Paid bundles** | **$5 per 1,000 rows**: 1,000 rows for $5, 2,000 rows for $10, 5,000 rows for $25 | **Coming soon.** Not purchasable yet | A single merged JSONL file holding the number of rows in the bundle you bought, delivered as the snapshot you paid for |
+
+### 1a. Free sample (available now)
+
+- **File:** `labelfoundry_free_sample_10.jsonl`
+- **Download:** https://labelfoundry-early-access.vercel.app/labelfoundry_free_sample_10.jsonl (instant download, no payment, no email, no sign-up)
+- **License notice:** https://labelfoundry-early-access.vercel.app/labelfoundry_free_sample_10_LICENSE.txt
+- **Contents:** 10 rows, 5 phishing and 5 ransomware, taken from the merged SOC v0.2 file. For each label, the 5 rows with the lowest ids were chosen. Each sample row is a byte-for-byte copy of its row in the merged file. The rows are in ascending id order.
+- **Size:** 16,723 bytes, sha256 `0205753bd537727917052f937efa661fdd06469bd14411473d77553bd854000f`
+- **Source:** `CreigT/labelfoundry-paperclip`, `releases/v0.2/soc_threat_descriptions_v0.2.jsonl` at commit `299661bf2e87ec09265333af526d4d054a6df5e7`
+
+| # | Sample id | Label |
+|---|---|---|
+| 1 | `LFG-2026-000001` | phishing |
+| 2 | `LFG-2026-000002` | ransomware |
+| 3 | `LFG-2026-000003` | ransomware |
+| 4 | `LFG-2026-000004` | phishing |
+| 5 | `LFG-2026-000005` | ransomware |
+| 6 | `LFG-2026-000006` | phishing |
+| 7 | `LFG-2026-000007` | ransomware |
+| 8 | `LFG-2026-000008` | ransomware |
+| 9 | `LFG-2026-000009` | phishing |
+| 10 | `LFG-2026-000011` | phishing |
+
+### 1b. Paid bundles (coming soon, not purchasable yet)
+
+- **Rate:** $5 per 1,000 rows, kept exactly.
+- **Bundles:** 1,000 rows for $5, 2,000 rows for $10, 5,000 rows for $25.
+- **When it opens:** only when the combined row count (SOC v0.2 + Engine Q&A) crosses **1,000**. It is **420** now (102 + 318). Tonight's midnight Engine run is the first data point toward that. There is no payment link on the early-access page.
+- **Format:** each bundle is delivered as a **single merged JSONL file** (UTF-8 text, one JSON record per line).
+- **Schema:** each record keeps its own documented schema, unchanged (see section 2). SOC records and Engine records have different fields, so they can be told apart without adding any field:
+  - a SOC v0.2 record has `id` (starting `LFG-2026-`), `text` and `label`;
+  - an Engine Q&A record has `question` and `answer` and no `id`.
+  - Caveat: both schemas have a field named `source`, but it means different things. In SOC records it is always `grounded`. In Engine records it is the path of the source document. Use `id`/`label` versus `question`/`answer`, not `source`, to tell them apart. No schema has been changed.
+
+### 1c. Current inventory (toward 1,000)
+
+| Dataset | What it is | Rows | Labels |
 |---|---|---|---|
 | `soc_threat_descriptions_v0.2.jsonl` | Short SOC-analyst descriptions of phishing and ransomware activity, each tied to one passage from a public MITRE, CISA or NIST document, with an exact quote from that passage | **102** | 50 phishing, 52 ransomware |
 | `label_foundry_dataset.jsonl` | Question-and-answer pairs written from public MITRE, CISA and NIST documents | **318** | No label field. These are Q&A pairs, not phishing/ransomware records |
 
-**Total: 420 records in 2 files.**
+**Total: 102 + 318 = 420 rows toward 1,000.**
 
 ### Source of each file (pinned)
 
@@ -26,7 +66,7 @@ The SOC v0.2 file you receive is the single file `releases/v0.2/soc_threat_descr
 
 ### Counts differ from the early-access page
 
-| Dataset | Early-access page says | Real count at pinned commit | Difference |
+| Dataset | Early-access page said (before the Dec 7 redesign) | Real count at pinned commit | Difference |
 |---|---|---|---|
 | SOC threat descriptions v0.2 | 117 rows | **102 rows** (50 phishing, 52 ransomware) | 15 fewer |
 | LabelFoundry Engine Q&A pairs | 299 rows | **318 rows** | 19 more |
@@ -36,7 +76,7 @@ The SOC v0.2 file you receive is the single file `releases/v0.2/soc_threat_descr
 
 ### Not included
 
-- The public, gated v0.1 set (49 SOC descriptions: 25 phishing, 24 ransomware) on Hugging Face. Anyone can request it there for free. It is not part of the $5 purchase.
+- The public, gated v0.1 set (49 SOC descriptions: 25 phishing, 24 ransomware) on Hugging Face. Anyone can request it there for free. It is not part of the free sample or the paid bundles.
 - Rejected rows and truth-test reports. These are internal and are not sent.
 
 ## 2. Schema
@@ -109,19 +149,15 @@ For a business license, email Creignificent@gmail.com.
 - The records are not real incidents.
 - The data is not for making production security decisions.
 
-## 5. 30-day update window
+## 5. Snapshots, no update window
 
-Within **30 days of your payment**, you get:
-- any **corrections** to records in these same two datasets, and
-- any **new rows** added to these same two datasets.
-
-Updates are sent the same way as the first delivery: a download link by email. We do not promise to add new rows. Some nightly runs add nothing.
+The 30-day update window is **dropped entirely**. A paid bundle is a one-time snapshot: you get the rows in the file as they are when it is delivered, and there is no promise of later corrections or new rows.
 
 ## 6. How delivery works
 
-- Delivery is **manual**. There is no instant download.
-- After Stripe confirms your payment, we email a download link for the two private files to the email you gave at checkout, **within 2 business days**.
-- **Gap:** paying does **not** automatically grant access to the gated Hugging Face dataset `TcCreig/labelfoundry-soc-threat-descriptions`. Hugging Face access requests are approved by hand by the owner. The $5 purchase is delivered by email link only.
+- **Free sample:** instant download from https://labelfoundry-early-access.vercel.app/labelfoundry_free_sample_10.jsonl. No payment and no email needed.
+- **Paid bundles:** not on sale yet. When they open, delivery is planned to be **manual**: after payment is confirmed, we email a download link for the single merged JSONL file to the email given at checkout, **within 2 business days**. There is no instant download for paid bundles.
+- **No Hugging Face access is included.** Paying does **not** grant access to the gated Hugging Face dataset `TcCreig/labelfoundry-soc-threat-descriptions`. Hugging Face access requests are approved by hand by the owner.
 
 ## 7. Contact
 
