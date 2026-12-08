@@ -19,10 +19,10 @@ A one-time snapshot of two private datasets, sent as two files in JSONL format (
 
 | File | Private source | Commit | Snapshot (commit time, PT) |
 |---|---|---|---|
-| `soc_threat_descriptions_v0.2.jsonl` | `CreigT/labelfoundry-paperclip`, the 12 files in `staging/grounded/`, joined in file-name order | `298b3107a1ea9ed7953cb8a8268cb29cc5c71469` | Nov 28, 2026, 3:07 PM PT |
+| `soc_threat_descriptions_v0.2.jsonl` | `CreigT/labelfoundry-paperclip`, `releases/v0.2/soc_threat_descriptions_v0.2.jsonl` (sent as-is) | `299661bf2e87ec09265333af526d4d054a6df5e7` | Dec 7, 2026, 5:14 PM PT |
 | `label_foundry_dataset.jsonl` | `CreigT/LabelFoundry-Engine`, `data/generated/label_foundry_dataset.jsonl` (sent as-is) | `4239ddb511b548a85e187a480cfe0615fd428867` | Dec 7, 2026, 12:12 AM PT |
 
-The SOC v0.2 file is not yet packaged as a release in the private repo. It is the 12 staged batch files combined into one JSONL file, with no rows added, removed or edited (ids `LFG-2026-000001` to `LFG-2026-000102`, 102 unique ids, no duplicate rows).
+The SOC v0.2 file you receive is the single file `releases/v0.2/soc_threat_descriptions_v0.2.jsonl` in the private repo: 172,413 bytes, sha256 `3532cbb456bd6a4c1b3d77ed1393843d5e46a216bf071879d9a90df2cd3a24a7`. It was merged from the 12 staged batch files in `staging/grounded/` (in file-name order), with no rows changed (ids `LFG-2026-000001` to `LFG-2026-000102`, 102 unique ids, no duplicate rows). v0.2 is unreviewed and is not a published release.
 
 ### Counts differ from the early-access page
 
@@ -31,7 +31,7 @@ The SOC v0.2 file is not yet packaged as a release in the private repo. It is th
 | SOC threat descriptions v0.2 | 117 rows | **102 rows** (50 phishing, 52 ransomware) | 15 fewer |
 | LabelFoundry Engine Q&A pairs | 299 rows | **318 rows** | 19 more |
 
-- **117:** no data file in the private repos holds 117 v0.2 rows. Across all 14 commits of the Paperclip repo, the staged files peak at 102 rows. The private repo's own `releases/v0.1/DATA_CARD.md` and `releases/v0.1/CHANGELOG.md` also say 117. Rows that exist only on a local computer and were never pushed would not show up here (not checked).
+- **117:** no data file in the private repos holds 117 v0.2 rows. Across all 17 commits of the Paperclip repo, the staged files peak at 102 rows. The private repo's own `releases/v0.1/DATA_CARD.md` and `releases/v0.1/CHANGELOG.md` also say 117. Rows that exist only on a local computer and were never pushed would not show up here (not checked).
 - **299:** this was the real Engine count at commit `7064fad` (Nov 28, 2026, 12:17 AM PT). The nightly runs have added 19 rows since then, all marked as passing the truth test. All 299 earlier rows are still there unchanged.
 
 ### Not included
