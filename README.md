@@ -58,6 +58,7 @@ See `docs/VERIFY_WALKTHROUGH.md` for the concrete check.
 - This README is the public summary.
 - Full operational card: `docs/OPERATIONAL_CARD.md`
 - Verification walkthrough: `docs/VERIFY_WALKTHROUGH.md`
+- Early-access delivery spec ($5 purchase): [`DELIVERY_SPEC.md`](DELIVERY_SPEC.md)
 - Documentation defines the public trust boundary; generation logic stays private.
 
 ---
